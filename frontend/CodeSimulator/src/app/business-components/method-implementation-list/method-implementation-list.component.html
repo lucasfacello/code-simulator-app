@@ -1,0 +1,12 @@
+<ng-container *ngIf="signatures?.length; else empty">
+  <h5>Interface Method Signatures</h5>
+  <app-list [items]="signatures">
+    <ng-template let-sig>
+      <code>{{ formatSignature(sig) }}</code>
+    </ng-template>
+  </app-list>
+</ng-container>
+
+<ng-template #empty>
+  <p class="loading-message">No method signatures available.</p>
+</ng-template>

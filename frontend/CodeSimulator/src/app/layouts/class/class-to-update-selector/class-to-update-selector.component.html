@@ -1,0 +1,11 @@
+<div class="update-selector-wrapper">
+  <h1 class="selector-title">Select class to update</h1>
+
+  <app-entity-selector
+    [title]="'Select class to update'"
+    [options]="classOptions"
+    [buttonLabel]="'Load'"
+    (loadEntity)="onSelect($event)"
+    class="full-width">
+  </app-entity-selector>
+</div>

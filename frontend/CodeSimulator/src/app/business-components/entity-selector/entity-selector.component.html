@@ -1,0 +1,18 @@
+<div class="entity-wrapper flex-col-center">
+  <app-form-dropdown
+    [form]="form"
+    name="selectedId"
+    [formField]="formField"
+    [options]="options"
+    placeholder="Select"
+    class="full-width">
+  </app-form-dropdown>
+
+  <button
+    type="button"
+    class="btn btn-primary full-width"
+    [disabled]="form.invalid"
+    (click)="onSelect()">
+    {{ buttonLabel }}
+  </button>
+</div>

@@ -1,0 +1,23 @@
+<div *ngIf="parameters.length > 0">
+  <p>
+    Parameter {{ currentIndex + 1 }} of {{ parameters.length }}:
+    <strong>{{ currentParameter.name }}</strong>
+    <em>({{ currentParameter.dataTypeName }})</em>
+  </p>
+
+  <select [formControl]="currentControl">
+    <option [ngValue]="null">— no instance —</option>
+    <option *ngFor="let opt of classOptions" [value]="opt.value">
+      {{ opt.label }}
+    </option>
+  </select>
+
+  <div class="mt-2">
+    <button type="button" (click)="prev()" [disabled]="currentIndex === 0">
+      ← Previous
+    </button>
+    <button type="button" (click)="next()" [disabled]="currentIndex === parameters.length - 1">
+      Next →
+    </button>
+  </div>
+</div>

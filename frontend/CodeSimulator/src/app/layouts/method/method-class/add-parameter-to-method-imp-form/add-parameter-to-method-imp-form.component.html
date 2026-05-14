@@ -1,0 +1,23 @@
+<app-form
+  [form]="methodIdForm"
+  [title]="'Add Parameter to Method'"
+  [verticalAlign]="'start'"
+  [containerClass]="'pt-2'">
+
+  <app-method-implementation-dropdown
+    [form]="methodIdForm"
+    name="methodId"
+    [formField]="formField"
+    [methods]="methodOptions"
+    placeholder="Select method"
+    [valueKey]="'methodSignatureId'"
+    [label]="'Select method to add parameter'">
+  </app-method-implementation-dropdown>
+</app-form>
+
+<app-parameter-form
+  *ngIf="methodIdForm.get('methodId')?.value"
+  [methodSignatureId]="methodIdForm.get('methodId')!.value!"
+  [submitLabel]="'Add Parameter'"
+  (parameterAdded)="loadMethods(classId)">
+</app-parameter-form>

@@ -1,0 +1,13 @@
+<nav class="d-flex flex-column align-items-start p-4 gap-3"
+     style="background-color: #2a2a3c; color: #e0e0e0; width: 260px; height: 100vh; position: fixed; top: 0; left: 0;">
+  <span class="fs-5 fw-bold text-light">CodeSimulator</span>
+
+  <div class="d-flex flex-column gap-2 w-100">
+    <app-navbar-button
+      *ngFor="let button of buttons"
+      [title]="button.title"
+      (onClick)="button.action()"
+      class="w-100">
+    </app-navbar-button>
+  </div>
+</nav>

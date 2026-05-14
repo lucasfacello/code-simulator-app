@@ -1,0 +1,12 @@
+<app-dropdown-reflection
+  [options]="options"
+  [label]="label"
+  [placeholder]="placeholder"
+  [emptyMessage]="emptyMessage"
+  [value]="control.value"
+  (valueChange)="onValueChange($event)">
+</app-dropdown-reflection>
+
+<small *ngIf="error" [ngStyle]="{ color: 'var(--bs-form-invalid-color)' }">
+  {{ error }}
+</small>

@@ -1,0 +1,54 @@
+<app-form
+  [form]="form"
+  [title]="submitLabel + ' Attribute'"
+  (onSubmit)="formSubmit.emit(form.value)"
+  [verticalAlign]="'start'"
+  [containerClass]="'pt-5'">
+
+  <app-form-input
+    name="Name"
+    [form]="form"
+    [formField]="formField"
+    [label]="'Name'"
+    [placeholder]="'Attribute Name'">
+  </app-form-input>
+
+  <app-form-input
+    name="DataTypeName"
+    [form]="form"
+    [formField]="formField"
+    [label]="'Data Type'"
+    [placeholder]="'e.g. int, string'">
+  </app-form-input>
+
+  <app-form-dropdown
+    name="Access"
+    [form]="form"
+    [formField]="formField"
+    [options]="accessOptions"
+    [label]="'Access'"
+    [placeholder]="'Select access'">
+  </app-form-dropdown>
+
+  <app-scope-checkbox
+    [form]="form"
+    name="Scope"
+    [formField]="formField"
+    [selectedType]="form.get('Scope')?.value"
+    (selectedTypeChange)="onScopeChange($event)">
+  </app-scope-checkbox>
+
+  <app-class-dropdown
+    [label]="'Instance Data Type'"
+    [placeholder]="'Select instance data type'"
+    name="InstanceDataTypeName"
+    [form]="form"
+    [formField]="formField"
+    [classOptions]="classOptions">
+  </app-class-dropdown>
+
+  <button type="submit" class="btn btn-primary mt-3 w-100">
+    {{ submitLabel }}
+  </button>
+</app-form>
+

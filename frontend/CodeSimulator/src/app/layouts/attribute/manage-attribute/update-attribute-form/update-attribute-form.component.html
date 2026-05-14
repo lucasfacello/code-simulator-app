@@ -1,0 +1,42 @@
+  <app-form
+    [form]="dropdownForm"
+    [title]="'Select Attribute to Update'"
+    [verticalAlign]="'start'"
+    [containerClass]="'pb-3'">
+
+    <app-form-dropdown
+      name="attributeId"
+      [form]="dropdownForm"
+      [formField]="dropdownFormField"
+      [options]="attributes"
+      [label]="'Attribute'"
+      placeholder="Select an attribute">
+    </app-form-dropdown>
+</app-form>
+
+<div *ngIf="dropdownForm.get('attributeId')?.value">
+  <app-attribute-form
+    [form]="form"
+    [formField]="formField"
+    [submitLabel]="submitLabel"
+    [successMessage]="successMessage"
+    (formSubmit)="onSubmit($event)">
+  </app-attribute-form>
+</div>
+
+<div class="mt-3 text-center">
+  <div *ngIf="updateStatus?.loading; else notLoading" class="loading-message mb-2">Loding...</div>
+
+  <ng-template #notLoading>
+    <div
+      *ngIf="updateStatus?.error"
+      class="mt-3 text-center"
+      [ngStyle]="{ color: 'var(--bs-form-invalid-color)' }">
+      {{ updateStatus?.error }}
+    </div>
+  </ng-template>
+
+  <div *ngIf="successMessage" class="mt-3 text-success text-center">
+    {{ successMessage }}
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<app-class-form
+  [form]="createClassForm"
+  [formField]="formField"
+  [classOptions]="classOptions"
+  [namespaceOptions]="namespaceOptions"
+  [isLoadingClasses]="isLoadingClasses"
+  [isLoadingNamespaces]="isLoadingNamespaces"
+  [submitLabel]="'Create'"
+  [successMessage]="successMessage"
+  (formSubmit)="onSubmit($event)">
+</app-class-form>
+
+<div *ngIf="registerStatus?.loading" class="loading-message mb-2">
+  Creating class…
+</div>

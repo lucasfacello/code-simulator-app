@@ -1,0 +1,70 @@
+<app-form     
+  [form]="createMethodImplementationForm"
+  [title]="'Create Method'"
+  (onSubmit)="onSubmit($event)"
+  [verticalAlign]="'start'"
+  containerClass="pt-2">
+
+  <app-form-input
+    name="name"
+    [form]="createMethodImplementationForm"
+    [formField]="formField"
+    [label]="'Name'"
+    [placeholder]="'Method Name'">
+  </app-form-input>
+
+  <app-form-dropdown
+    name="inheritanceType"
+    [form]="createMethodImplementationForm"
+    [formField]="formField"
+    [options]="inheritanceOptions"
+    label="Inheritance Type"
+    placeholder="Select inheritance type"
+    emptyMessage="Select one">
+  </app-form-dropdown>
+
+  <app-form-input
+    name="returnTypeName"
+    [form]="createMethodImplementationForm"
+    [formField]="formField"
+    [label]="'Return Type'"
+    [placeholder]="'Return Type'">
+  </app-form-input>
+
+  <app-form-dropdown
+    name="access"
+    [form]="createMethodImplementationForm"
+    [formField]="formField"
+    [options]="accessibilityOptions"
+    label="Accessibility"
+    placeholder="Select accessibility"
+    emptyMessage="Select one">
+  </app-form-dropdown>
+
+  <app-scope-checkbox
+    name="scope"
+    [form]="createMethodImplementationForm"
+    [formField]="formField"
+    [(selectedType)]="myScopeVariable">>
+  </app-scope-checkbox>
+
+  <div class="d-flex align-items-center">
+    <button type="submit" class="btn btn-primary mt-3 w-100">
+      Create
+    </button>
+  </div>
+
+  <div *ngIf="addStatus?.loading; else notLoading" class="loading-message mb-2">Loding...</div>
+
+  <ng-template #notLoading>
+    <div *ngIf="addStatus?.error" [ngStyle]="{ color: 'var(--bs-form-invalid-color)' }">
+        {{ addStatus!.error }}
+    </div>
+  </ng-template>
+
+  <div *ngIf="successMessage" class="mt-3 text-success text-center">
+    {{ successMessage }}
+  </div>
+</app-form>
+
+

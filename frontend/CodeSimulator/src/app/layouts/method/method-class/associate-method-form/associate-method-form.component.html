@@ -1,0 +1,55 @@
+<app-form
+    [form]="associateMethodForm"
+    [title]="'Associate Method'"
+    (onSubmit)="onSubmit()"
+    [verticalAlign]="'start'"
+    [containerClass]="'pt-2'">
+
+    <app-method-implementation-dropdown
+        [form]="associateMethodForm"
+        name="parentMethodId"
+        [formField]="formField"
+        [methods]="methodImplementations"
+        placeholder="Select method"
+        [valueKey]="'methodImplementationId'"
+        [label]="'Select Parent Method'">
+    </app-method-implementation-dropdown>
+
+    <app-form-dropdown
+        [form]="associateMethodForm"
+        name="classId"
+        [formField]="formField"
+        [options]="classes"
+        label="Select class from method to invoke"
+        placeholder="Select class">
+    </app-form-dropdown>
+
+    <app-method-implementation-dropdown
+        *ngIf="childMethodImplementations.length"
+        [form]="associateMethodForm"
+        name="methodToInvokeId"
+        [formField]="formField"
+        [methods]="childMethodImplementations"
+        placeholder="Select method"
+        [label]="'Select Child Method to Invoke'">
+    </app-method-implementation-dropdown>
+
+    <div *ngIf="addStatus?.loading; else notLoading" class="loading-message mb-2"> Loading...</div>
+
+    <ng-template #notLoading>
+        <div *ngIf="addStatus?.error" class="text-danger">
+            {{ addStatus!.error }}
+        </div>
+
+        <button
+            *ngIf="associateMethodForm.get('classId')?.value"
+            type="submit"
+            class="btn btn-primary mt-3 w-100">
+            Associate
+        </button>
+    </ng-template>
+
+    <div *ngIf="successMessage" class="mt-3 text-success text-center">
+        {{ successMessage }}
+    </div>
+</app-form>

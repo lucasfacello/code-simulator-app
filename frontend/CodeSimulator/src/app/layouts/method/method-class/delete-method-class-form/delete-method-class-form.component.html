@@ -1,0 +1,10 @@
+<app-delete-method-form
+  [methodOptions]="methodOptions"
+  [isLoadingOptions]="isLoadingOptions"
+  [deleteStatus]="deleteStatus"
+  (delete)="onDelete($event)">
+
+  <div class="success-message mt-3 text-success text-center">
+    {{ successMessage }}
+  </div>
+</app-delete-method-form>

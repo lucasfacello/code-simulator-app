@@ -1,0 +1,55 @@
+<app-form
+  [form]="form"
+  [title]="submitLabel + ' Class'"
+  (onSubmit)="formSubmit.emit(form.value)"
+  [verticalAlign]="'start'"
+  [containerClass]="'pt-5'">
+
+  <app-form-input
+    name="Name"
+    [form]="form"
+    [formField]="formField"
+    [label]="'Name'"
+    [placeholder]="'Class Name'">
+  </app-form-input>
+
+ <app-form-dropdown
+    name="Inheritance"
+    [form]="form"
+    [formField]="formField"
+    [options]="inheritanceOptions"
+    label="Inheritance Type"
+    placeholder="Select inheritance type"
+    emptyMessage="Select one">
+  </app-form-dropdown>
+
+  <div *ngIf="isLoadingClasses" class="loading-message mb-2">
+    Loading Classes...
+  </div>
+
+  <app-class-dropdown
+    name="BaseClassName"
+    [form]="form"
+    [formField]="formField"
+    [classOptions]="classOptions">
+  </app-class-dropdown>
+
+  <div *ngIf="isLoadingNamespaces" class="loading-message mb-2">
+    Loading Namespaces...
+  </div>
+
+  <app-namespace-dropdown
+    name="BaseNamespaceName"
+    [form]="form"
+    [formField]="formField"
+    [namespaceNames]="namespaceOptions">
+  </app-namespace-dropdown>
+  
+  <button type="submit" class="btn btn-primary mt-3 w-100">
+    {{ submitLabel }}
+  </button>
+
+  <div *ngIf="successMessage" class="mt-3 text-success text-center">
+    {{ successMessage }}
+  </div>
+</app-form>

@@ -1,0 +1,20 @@
+<div class="w-100">
+    <label *ngIf="label" class="form-label">{{ label }}</label>
+    <select
+        class="form-control w-100"
+        [value]="value"
+        (change)="onChange($event)">
+        <option
+        *ngIf="placeholder !== null"
+        [value]="'null'"
+        [selected]="value === null">
+        {{ placeholder }}
+        </option>
+        <option
+        *ngFor="let opt of options"
+        [value]="opt.value"
+        [selected]="value === opt.value">
+        {{ opt.label }}
+        </option>
+    </select>
+</div>

@@ -1,0 +1,89 @@
+<app-form
+    [form]="executeMethodForm"
+    [title]="'Execute Method'"
+    (onSubmit)="onSubmit()"  
+    [verticalAlign]="'start'"
+    containerClass="pt-5 h-auto">
+
+    <div *ngIf="isLoadingClasses" class="loading-message mb-2">
+        Loading classes...
+    </div>
+
+    <app-class-dropdown
+        [label]="'Reference Class'"
+        [placeholder]="'Select class'"
+        name="referenceTypeId"
+        [form]="executeMethodForm"
+        [formField]="formField"
+        [classOptions]="loadOptions">
+    </app-class-dropdown>
+
+    <app-class-dropdown
+        [label]="'Object Class'"
+        [placeholder]="'Select class'"
+        name="objectTypeId"
+        [form]="executeMethodForm"
+        [formField]="formField"
+        [classOptions]="loadOptions">
+    </app-class-dropdown>
+    
+    <div *ngIf="executeMethodForm.get('objectTypeId')?.value 
+        && executeMethodForm.get('referenceTypeId')?.value">
+
+        <app-method-implementation-dropdown
+            [form]="executeMethodForm"
+            name="methodId"
+            [formField]="formField"
+            [methods]="methodOptions"
+            placeholder="Select method"
+            [valueKey]="'methodImplementationId'"
+            [label]="'Select method to execute'">
+        </app-method-implementation-dropdown>
+
+        <app-parameter-stepper
+            *ngIf="currentParameters.length > 0"
+            [parameters]="currentParameters"
+            [classOptions]="loadOptions"
+            [formArray]="parameterInstancesFormArray">
+        </app-parameter-stepper>
+
+        <app-form-dropdown-reflection
+            [form]="executeMethodForm"
+            name="pluginName"
+            [formField]="formField"
+            [options]="pluginOptions"
+            [label]="'Plugin'"
+            [placeholder]="'Select plugin'"
+            (click)="loadPluginOptions()">
+        </app-form-dropdown-reflection>
+        
+        <div *ngIf="executeStatus?.loading; else notLoading" class="loading-message mb-2">Loding...</div>
+        
+        <ng-template #notLoading>
+            <div *ngIf="executeStatus?.error" [ngStyle]="{ color: 'var(--bs-form-invalid-color)' }">
+                {{ executeStatus!.error }}
+            </div>
+            
+            <div class="d-flex align-items-center">
+                <button type="submit" class="btn btn-primary mt-3 w-100">Execute</button>
+            </div>
+        </ng-template>
+        
+        
+    </div>
+</app-form>
+
+<div class="mt-4 d-flex justify-content-center">
+    <div *ngIf="resultImageUrl" class="mt-4 text-center">
+        <img [src]="resultImageUrl" class="img-fluid" alt="Resultado de imagen"/>
+    </div>
+
+    <div *ngIf="resultHtml" class="mt-4">
+        <div [innerHTML]="resultHtml"></div>
+    </div>
+
+    <pre *ngIf="resultText"
+        class="trace-box"
+        [innerText]="resultText"
+    ></pre>
+</div>

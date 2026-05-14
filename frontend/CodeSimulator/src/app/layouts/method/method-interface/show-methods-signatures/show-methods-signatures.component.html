@@ -1,0 +1,10 @@
+<section class="mt-4">
+  <div *ngIf="isLoadingSignatures" class="loading-message mb-2">
+    Loading signatures...
+  </div>
+
+  <app-method-signature-list
+    *ngIf="!isLoadingSignatures"
+    [signatures]="methodSignatures">
+  </app-method-signature-list>
+</section>

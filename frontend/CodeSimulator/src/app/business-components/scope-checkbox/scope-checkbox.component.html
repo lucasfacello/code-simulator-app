@@ -1,0 +1,13 @@
+<div class="checkbox-group">
+  <app-checkbox
+    label="Instance"
+    [isChecked]="selectedType === 'instance'"
+    (isCheckedChange)="onTypeChange('instance', $event)">
+  </app-checkbox>
+
+  <app-checkbox
+    label="Static"
+    [isChecked]="selectedType === 'static'"
+    (isCheckedChange)="onTypeChange('static', $event)">
+  </app-checkbox>
+</div>

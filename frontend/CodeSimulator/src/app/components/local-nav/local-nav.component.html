@@ -1,0 +1,9 @@
+<div class="d-flex mb-4">
+  <div class="px-1" *ngFor="let btn of buttons" style="flex: 1 1 0;">
+    <app-local-nav-button
+      class="w-100"
+      [title]="btn.title"
+      (click)="btn.action()">
+    </app-local-nav-button>
+  </div>
+</div>

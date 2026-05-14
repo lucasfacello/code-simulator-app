@@ -1,0 +1,15 @@
+<div class="container d-flex flex-column">
+  <div class="selector-wrapper">
+    <h1 class="title text-center">Select Class where to manage Attributes</h1>
+    
+    <app-entity-selector
+      [title]="'Class'"
+      [options]="classOptions"
+      [buttonLabel]="'Load'"
+      (loadEntity)="onLoadClass($event)"
+      (selectionChange)="onClassSelectionChange()">
+    </app-entity-selector>
+
+  </div>
+    <router-outlet></router-outlet>
+</div>

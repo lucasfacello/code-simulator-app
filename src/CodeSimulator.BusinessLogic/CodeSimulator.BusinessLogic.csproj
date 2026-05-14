@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Assembly.Abstractions\Assembly.Abstractions.csproj" />
+    <ProjectReference Include="..\..\Assembly.Loader\Assembly.Loader.csproj" />
+    <ProjectReference Include="..\..\Repository.Abstractions\Repository.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,10 @@
+<section class="mt-4">
+  <div *ngIf="isLoadingImplementations" class="loading-message mb-2">
+    Loading signatures...
+  </div>
+
+  <app-method-implementation-list
+    *ngIf="!isLoadingImplementations"
+    [signatures]="methodImplementations">
+  </app-method-implementation-list>
+</section>

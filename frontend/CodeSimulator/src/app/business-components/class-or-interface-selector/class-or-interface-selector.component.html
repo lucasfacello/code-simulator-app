@@ -1,0 +1,26 @@
+<div class="selector-wrapper">
+    <div class="text-center" style="max-width:400px">
+        <h1 class="title">Manage Methods</h1>
+    </div>
+
+    <div class="checkbox-group">
+        <app-checkbox
+        label="Class"
+        [isChecked]="selectedType === 'class'"
+        (isCheckedChange)="onTypeChange('class', $event)">
+        </app-checkbox>
+
+        <app-checkbox
+        label="Interface"
+        [isChecked]="selectedType === 'interface'"
+        (isCheckedChange)="onTypeChange('interface', $event)">
+        </app-checkbox>        
+    </div>
+
+    <app-entity-selector
+        [options]="options"
+        buttonLabel="Load"
+        (loadEntity)="onLoadEntity($event)"
+        (selectionChange)="onEntitySelect()">
+    </app-entity-selector>
+</div>
